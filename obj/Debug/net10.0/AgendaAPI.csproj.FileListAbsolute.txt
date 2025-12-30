@@ -1,0 +1,8 @@
+E:\DotNet\AgendaAPI\obj\Debug\net10.0\AgendaAPI.csproj.AssemblyReference.cache
+E:\DotNet\AgendaAPI\obj\Debug\net10.0\rpswa.dswa.cache.json
+E:\DotNet\AgendaAPI\obj\Debug\net10.0\AgendaAPI.GeneratedMSBuildEditorConfig.editorconfig
+E:\DotNet\AgendaAPI\obj\Debug\net10.0\AgendaAPI.AssemblyInfoInputs.cache
+E:\DotNet\AgendaAPI\obj\Debug\net10.0\AgendaAPI.AssemblyInfo.cs
+E:\DotNet\AgendaAPI\obj\Debug\net10.0\AgendaAPI.csproj.CoreCompileInputs.cache
+E:\DotNet\AgendaAPI\obj\Debug\net10.0\AgendaAPI.MvcApplicationPartsAssemblyInfo.cs
+E:\DotNet\AgendaAPI\obj\Debug\net10.0\AgendaAPI.MvcApplicationPartsAssemblyInfo.cache
