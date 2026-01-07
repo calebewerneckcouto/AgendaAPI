@@ -1,6 +1,6 @@
 # AgendaAPI
 
-Bem-vindo ao repositório da AgendaAPI, uma aplicação ASP.NET Core para gerenciar compromissos. Este documento fornece uma visão geral da estrutura do projeto, instruções de instalação, execução, testes, e diretrizes para contribuição.
+Bem-vindo ao repositório da AgendaAPI, uma aplicação ASP.NET Core para gerenciar compromissos. Este documento fornece uma visão geral da estrutura do projeto, instruções de instalação, execução, testes e diretrizes para contribuição.
 
 ## Estrutura do Projeto
 
@@ -24,18 +24,17 @@ AgendaAPI/
 │   ├── ICompromissoRepository.cs
 │   └── CompromissoRepository.cs
 │
-├── obj/
-│   └── Debug/
-│       ├── net8.0/
-│       └── net10.0/
+├── Program.cs
 │
-└── Program.cs
+└── obj/
+    └── Debug/
+        ├── net8.0/
+        └── net10.0/
 ```
 
 ## Linguagens de Programação Usadas
 
 - C#
-- ASP.NET Core
 
 ## Dependências e Instruções de Instalação
 
@@ -43,23 +42,26 @@ AgendaAPI/
 
 - .NET 8.0 ou superior
 - Entity Framework Core
-- PostgreSQL
-- Swashbuckle.AspNetCore (para Swagger)
+- ASP.NET Core
+- Swashbuckle.AspNetCore (para documentação Swagger)
+- PostgreSQL (ou outro banco de dados compatível)
 
 ### Instruções de Instalação
 
-1. **Clone o repositório:**
+1. **Clone o Repositório**
 
    ```bash
    git clone https://github.com/seu-usuario/AgendaAPI.git
    cd AgendaAPI
    ```
 
-2. **Configure o banco de dados:**
+2. **Configure o Banco de Dados**
 
-   Certifique-se de ter um banco de dados PostgreSQL em execução e atualize a string de conexão no `Program.cs` conforme necessário.
+   - Atualize a string de conexão no `Program.cs` para apontar para o seu banco de dados PostgreSQL.
 
-3. **Restaurar pacotes:**
+3. **Instale as Dependências**
+
+   No diretório do projeto, execute:
 
    ```bash
    dotnet restore
@@ -67,60 +69,58 @@ AgendaAPI/
 
 ## Como Rodar o Projeto e Executar Testes
 
-### Rodar o Projeto
+### Executar o Projeto
 
-1. **Inicie a aplicação:**
+Para iniciar a aplicação, execute:
 
-   ```bash
-   dotnet run
-   ```
+```bash
+dotnet run
+```
 
-2. **Acesse a documentação da API:**
-
-   Abra o navegador e acesse `http://localhost:5000/swagger` para visualizar a documentação interativa da API.
+A API estará disponível em `https://localhost:5001`.
 
 ### Executar Testes
 
-Atualmente, o projeto não inclui testes automatizados. Recomenda-se adicionar testes de unidade e de integração para garantir a qualidade do código.
+Atualmente, não há testes automatizados configurados. Recomenda-se o uso de frameworks como xUnit ou NUnit para testes unitários e de integração.
 
 ## Explicação Detalhada dos Arquivos de Código
 
 ### Controllers/CompromissosController.cs
 
-- **Responsabilidade:** Gerenciar operações HTTP relacionadas a compromissos.
-- **Principais Métodos:**
+- **Responsabilidade**: Gerencia requisições HTTP para operações de compromissos.
+- **Principais Métodos**:
   - `GetCompromissos`: Retorna uma lista paginada de compromissos.
   - `GetCompromisso`: Retorna um compromisso específico por ID.
   - `PostCompromisso`: Cria um novo compromisso.
 
 ### Data/AgendaContext.cs
 
-- **Responsabilidade:** Configurar o contexto do banco de dados usando Entity Framework Core.
-- **Principais Componentes:**
-  - `DbSet<Compromisso> Compromissos`: Representa a tabela de compromissos.
+- **Responsabilidade**: Configura o contexto do banco de dados usando Entity Framework Core.
+- **Principais Componentes**:
+  - `DbSet<Compromisso>`: Representa a tabela de compromissos.
+  - `OnModelCreating`: Configurações de mapeamento de entidade.
 
 ### DTOs/CompromissoDTO.cs
 
-- **Responsabilidade:** Definir objetos de transferência de dados para compromissos.
-- **Classes:**
-  - `CompromissoDTO`: Modelo básico de compromisso.
-  - `CompromissoCriacaoDTO`: Para criação de compromissos.
-  - `CompromissoAtualizacaoDTO`: Para atualização de compromissos.
-  - `CompromissoRespostaDTO`: Para respostas de API.
+- **Responsabilidade**: Define objetos de transferência de dados para compromissos.
+- **Principais Classes**:
+  - `CompromissoDTO`: Estrutura básica de um compromisso.
+  - `CompromissoCriacaoDTO` e `CompromissoAtualizacaoDTO`: Para criação e atualização de compromissos.
+  - `CompromissoRespostaDTO`: Inclui informações adicionais para respostas da API.
 
 ### Repositories/CompromissoRepository.cs
 
-- **Responsabilidade:** Implementar operações de acesso a dados para compromissos.
-- **Principais Métodos:**
+- **Responsabilidade**: Implementa operações CRUD para compromissos.
+- **Principais Métodos**:
   - `GetAllAsync`: Retorna compromissos paginados.
   - `GetByIdAsync`: Busca compromisso por ID.
-  - `CreateAsync`: Adiciona novo compromisso.
-  - `UpdateAsync`: Atualiza compromisso existente.
-  - `DeleteAsync`: Remove compromisso por ID.
+  - `CreateAsync`: Adiciona um novo compromisso.
+  - `UpdateAsync`: Atualiza um compromisso existente.
+  - `DeleteAsync`: Remove um compromisso por ID.
 
 ## Exemplos de Uso
 
-### Criar um Compromisso
+### Criar um Novo Compromisso
 
 ```http
 POST /api/compromissos
@@ -130,7 +130,8 @@ Content-Type: application/json
   "titulo": "Reunião de Projeto",
   "descricao": "Discussão sobre o andamento do projeto.",
   "dataHora": "2023-10-15T14:00:00",
-  "local": "Sala de Reuniões 1"
+  "local": "Sala de Reuniões 1",
+  "contato": "joao@example.com"
 }
 ```
 
@@ -142,9 +143,10 @@ GET /api/compromissos?pagina=1&itensPorPagina=10
 
 ## Boas Práticas e Dicas para Contribuir
 
-1. **Siga o padrão de codificação:** Mantenha o código limpo e bem documentado.
-2. **Adicione testes:** Sempre que possível, adicione testes para novas funcionalidades.
-3. **Faça pull requests pequenos:** Isso facilita a revisão e a integração do código.
-4. **Documente suas mudanças:** Atualize o README e a documentação do Swagger conforme necessário.
+1. **Siga o Padrão de Código**: Mantenha o estilo de código consistente com o restante do projeto.
+2. **Escreva Testes**: Sempre que possível, adicione testes para novas funcionalidades ou correções de bugs.
+3. **Documente o Código**: Adicione comentários e documentação para facilitar o entendimento do código.
+4. **Abra Issues**: Antes de começar a trabalhar em uma nova funcionalidade ou correção, abra uma issue para discussão.
+5. **Faça Pull Requests**: Envie suas contribuições através de pull requests, descrevendo claramente as alterações feitas.
 
-Esperamos que este guia ajude você a entender e contribuir para o projeto AgendaAPI. Se tiver dúvidas ou sugestões, sinta-se à vontade para abrir uma issue ou um pull request.
+Esperamos que este README ajude você a entender e contribuir para o projeto AgendaAPI. Se tiver dúvidas ou sugestões, sinta-se à vontade para abrir uma issue ou entrar em contato.
